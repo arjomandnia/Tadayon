@@ -1,0 +1,20 @@
+{
+  "name": "to-do-list-pro",
+  "version": "2.0.0",
+  "description": "Professional modular To-Do List application with JSON file storage",
+  "main": "to_do_english.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node to_do_english.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "todo",
+    "task-manager",
+    "productivity",
+    "json-storage",
+    "modular"
+  ],
+  "author": "",
+  "license": "MIT"
+}

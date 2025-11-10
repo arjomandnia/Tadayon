@@ -1,0 +1,23 @@
+{
+  "name": "todo-list-simple-version",
+  "version": "1.0.0",
+  "description": "Simple To-Do List Application - JavaScript implementation with all required features",
+  "main": "To_do_list_simple_version.js",
+  "type": "module",
+  "scripts": {
+    "start": "node To_do_list_simple_version.js",
+    "demo": "node To_do_list_simple_version.js"
+  },
+  "keywords": [
+    "todo",
+    "task-manager",
+    "javascript",
+    "crud",
+    "task-list"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

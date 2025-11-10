@@ -1,0 +1,129 @@
+/* Reset default margins and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+/* Utility Classes */
+.block {
+    margin: 10px;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+}
+
+.block--large-padding {
+    padding: 40px;
+}
+
+.block--medium-padding {
+    padding: 20px;
+}
+
+/* Layout Classes */
+.flex-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar {
+    width: 25%;
+    min-height: 400px;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-area {
+    width: 75%;
+    gap: 20px;
+    text-align: left;
+}
+
+.article-container {
+    gap: 15px;
+    text-align: left;
+}
+
+/* Color Classes */
+.bg-pink {
+    background-color: #ff6b9d;
+}
+
+.bg-green {
+    background-color: #4dffb8;
+}
+
+.bg-light-pink {
+    background-color: #ffcce0;
+}
+
+.bg-light-blue {
+    background-color: #c8e6ff;
+}
+
+.bg-cyan {
+    background-color: #66d9ff;
+}
+
+.bg-yellow {
+    background-color: #ffe8a3;
+}
+
+.bg-blue {
+    background-color: #3399ff;
+}
+
+.bg-purple {
+    background-color: #9966ff;
+}
+
+/* Header */
+header {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Navigation */
+nav {
+    font-size: 28px;
+}
+
+/* Container for aside and main */
+.container {
+    display: flex;
+    flex: 1;
+    margin: 10px;
+    gap: 10px;
+}
+
+/* Section */
+section {
+    color: #000;
+}
+
+/* Footer */
+footer {
+    font-size: 28px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar, .content-area {
+        width: 100%;
+    }
+}

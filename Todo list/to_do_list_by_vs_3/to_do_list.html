@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sirous Arjomandnia to-do list</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Logo Header -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="assets/Sirous 100925.png" alt="Logo" class="logo-icon-img">
+                    <h1 class="logo-text">Sirous Arjomandnia to-do list</h1>
+                </div>
+            </div>
+
+            <!-- Add New Task Button -->
+            <button class="btn btn-primary w-100 add-task-btn mb-4">
+                <i class="fas fa-plus"></i> Add New Task
+            </button>
+
+            <!-- Filters Section -->
+            <div class="filters-section mb-4">
+                <h6 class="section-title text-uppercase">Filters</h6>
+                
+                <select class="form-select filter-select mb-3">
+                    <option selected>All Status</option>
+                    <option>Pending</option>
+                    <option>Completed</option>
+                </select>
+
+                <select class="form-select filter-select mb-3">
+                    <option selected>All Priorities</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <select class="form-select filter-select">
+                    <option selected>All Categories</option>
+                    <option>Personal</option>
+                    <option>Work</option>
+                    <option>Study</option>
+                    <option>Project</option>
+                </select>
+            </div>
+
+            <!-- Sort By Section -->
+            <div class="sort-section mb-4">
+                <h6 class="section-title text-uppercase">Sort By</h6>
+                
+                <select class="form-select filter-select">
+                    <option selected>Due Date (Newest)</option>
+                    <option>Due Date (Oldest)</option>
+                    <option>Priority</option>
+                    <option>Alphabetical</option>
+                </select>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="bulk-actions mt-auto">
+                <h6 class="section-title text-uppercase">Bulk Actions</h6>
+                
+                <button class="btn btn-outline-success w-100 mb-2 bulk-btn">
+                    <i class="fas fa-check"></i> Mark All Complete
+                </button>
+                
+                <button class="btn btn-outline-danger w-100 bulk-btn">
+                    <i class="fas fa-trash"></i> Delete Completed
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Stats Bar -->
+            <header class="top-bar">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">Total:</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Completed:</span>
+                        <span class="stat-value text-success">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Remaining:</span>
+                        <span class="stat-value text-danger">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="form-control search-input" 
+                           placeholder="Search tasks by title, description, or category...">
+                </div>
+            </div>
+
+            <!-- Tasks Container -->
+            <div class="tasks-container">
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h2 class="empty-title">No tasks found</h2>
+                    <p class="empty-text">Get started by creating your first task or adjust your filters.</p>
+                    <button class="btn btn-primary mt-3">
+                        Add Your First Task
+                    </button>
+                </div>
+
+                <!-- Sample Task Cards (Hidden by default, shown when tasks exist) -->
+                <div class="task-list d-none">
+                    <!-- Task Item 1 - Pending -->
+                    <div class="task-card">
+                        <div class="task-checkbox">
+                            <input type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h5 class="task-title">Complete project proposal</h5>
+                                <div class="task-badges">
+                                    <span class="badge bg-danger">HIGH</span>
+                                    <span class="badge bg-secondary">WORK</span>
+                                </div>
+                            </div>
+                            <p class="task-description">Write and submit the Q4 project proposal to the management team</p>
+                            <div class="task-footer">
+                                <div class="task-meta">
+                                    <i class="far fa-calendar"></i>
+                                    <span>Nov 10, 2025</span>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Item 2 - Completed -->
+                    <div class="task-card completed">
+                        <div class="task-checkbox">
+                            <input type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h5 class="task-title">Call dentist for appointment</h5>
+                                <div class="task-badges">
+                                    <span class="badge bg-warning">MEDIUM</span>
+                                    <span class="badge bg-secondary">PERSONAL</span>
+                                </div>
+                            </div>
+                            <p class="task-description">Schedule routine checkup for next month</p>
+                            <div class="task-footer">
+                                <div class="task-meta">
+                                    <i class="far fa-calendar"></i>
+                                    <span>Nov 7, 2025</span>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Item 3 - Overdue -->
+                    <div class="task-card">
+                        <div class="task-checkbox">
+                            <input type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h5 class="task-title">Fix bug in user authentication</h5>
+                                <div class="task-badges">
+                                    <span class="badge bg-danger">HIGH</span>
+                                    <span class="badge bg-secondary">PROJECT</span>
+                                </div>
+                            </div>
+                            <p class="task-description">Investigate and resolve the session timeout issue reported by users</p>
+                            <div class="task-footer">
+                                <div class="task-meta text-danger">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Overdue: Nov 5, 2025</span>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Item 4 - Low Priority -->
+                    <div class="task-card">
+                        <div class="task-checkbox">
+                            <input type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-header">
+                                <h5 class="task-title">Organize desk workspace</h5>
+                                <div class="task-badges">
+                                    <span class="badge bg-success">LOW</span>
+                                    <span class="badge bg-secondary">PERSONAL</span>
+                                </div>
+                            </div>
+                            <p class="task-description">Clean up desk, organize cables, and file documents</p>
+                            <div class="task-footer">
+                                <div class="task-meta">
+                                    <i class="far fa-calendar"></i>
+                                    <span>Nov 15, 2025</span>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

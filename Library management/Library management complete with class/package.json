@@ -1,0 +1,24 @@
+{
+  "name": "sirous-library-management",
+  "version": "1.0.0",
+  "description": "A comprehensive library management system with modular architecture",
+  "main": "Library with class.js",
+  "type": "module",
+  "scripts": {
+    "start": "node \"Library with class.js\"",
+    "test": "node \"Library with class.js\""
+  },
+  "keywords": [
+    "library",
+    "management",
+    "books",
+    "members",
+    "loan",
+    "system"
+  ],
+  "author": "Sirous Library Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "books": [
+    {
+      "bookName": "The Great Gatsby",
+      "writer": "Scribner",
+      "author": "F. Scott Fitzgerald",
+      "publicationYear": "1925",
+      "isbn": "978-0743273565",
+      "shelfName": "Fiction-A",
+      "shelfLevel": 2,
+      "shelfColumn": 3
+    },
+    {
+      "bookName": "To Kill a Mockingbird",
+      "writer": "Harper Perennial",
+      "author": "Harper Lee",
+      "publicationYear": "1960",
+      "isbn": "978-0061120084",
+      "shelfName": "Fiction-A",
+      "shelfLevel": 3,
+      "shelfColumn": 5
+    },
+    {
+      "bookName": "1984",
+      "writer": "Signet Classic",
+      "author": "George Orwell",
+      "publicationYear": "1949",
+      "isbn": "978-0451524935",
+      "shelfName": "Fiction-B",
+      "shelfLevel": 1,
+      "shelfColumn": 2
+    },
+    {
+      "bookName": "Pride and Prejudice",
+      "writer": "Penguin Classics",
+      "author": "Jane Austen",
+      "publicationYear": "1813",
+      "isbn": "978-0141439518",
+      "shelfName": "Fiction-C",
+      "shelfLevel": 2,
+      "shelfColumn": 1
+    },
+    {
+      "bookName": "The Catcher in the Rye",
+      "writer": "Little, Brown",
+      "author": "J.D. Salinger",
+      "publicationYear": "1951",
+      "isbn": "978-0316769174",
+      "shelfName": "Fiction-A",
+      "shelfLevel": 1,
+      "shelfColumn": 4
+    },
+    {
+      "bookName": "Sapiens",
+      "writer": "Harper",
+      "author": "Yuval Noah Harari",
+      "publicationYear": "2014",
+      "isbn": "978-0062316097",
+      "shelfName": "Non-Fiction-A",
+      "shelfLevel": 2,
+      "shelfColumn": 2
+    },
+    {
+      "bookName": "Educated",
+      "writer": "Random House",
+      "author": "Tara Westover",
+      "publicationYear": "2018",
+      "isbn": "978-0399590504",
+      "shelfName": "Biography-A",
+      "shelfLevel": 3,
+      "shelfColumn": 1
+    },
+    {
+      "bookName": "The Lord of the Rings",
+      "writer": "Mariner Books",
+      "author": "J.R.R. Tolkien",
+      "publicationYear": "1954",
+      "isbn": "978-0618640157",
+      "shelfName": "Fantasy-A",
+      "shelfLevel": 1,
+      "shelfColumn": 1
+    },
+    {
+      "bookName": "Harry Potter and the Sorcerer's Stone",
+      "writer": "Scholastic",
+      "author": "J.K. Rowling",
+      "publicationYear": "1997",
+      "isbn": "978-0590353427",
+      "shelfName": "Fantasy-B",
+      "shelfLevel": 2,
+      "shelfColumn": 4
+    },
+    {
+      "bookName": "The Hobbit",
+      "writer": "Mariner Books",
+      "author": "J.R.R. Tolkien",
+      "publicationYear": "1937",
+      "isbn": "978-0618968633",
+      "shelfName": "Fantasy-A",
+      "shelfLevel": 1,
+      "shelfColumn": 2
+    }
+  ],
+  "members": [
+    {
+      "firstName": "Alice",
+      "lastName": "Johnson",
+      "email": "alice.j@email.com",
+      "phone": "555-0101",
+      "membershipType": "Premium"
+    },
+    {
+      "firstName": "Bob",
+      "lastName": "Smith",
+      "email": "bob.smith@email.com",
+      "phone": "555-0102",
+      "membershipType": "Standard"
+    },
+    {
+      "firstName": "Charlie",
+      "lastName": "Brown",
+      "email": "charlie.b@email.com",
+      "phone": "555-0103",
+      "membershipType": "Student"
+    },
+    {
+      "firstName": "Diana",
+      "lastName": "Prince",
+      "email": "diana.p@email.com",
+      "phone": "555-0104",
+      "membershipType": "Standard"
+    },
+    {
+      "firstName": "Eve",
+      "lastName": "Martinez",
+      "email": "eve.m@email.com",
+      "phone": "555-0105",
+      "membershipType": "Premium"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sirous Arjomandnia to-do list</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Header -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="assets/Sirous 100925.png" alt="TaskFlow Logo" class="logo-icon">
+                    <h1>Sirous Arjomandnia to-do list</h1>
+                </div>
+            </div>
+
+            <!-- Add Task Button -->
+            <button class="btn-add-task" id="openAddTaskModal">
+                <span class="btn-icon">+</span>
+                Add New Task
+            </button>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <h3 class="section-title">Filters</h3>
+                
+                <div class="filter-group">
+                    <select id="filterStatus" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <select id="filterPriority" class="filter-select">
+                        <option value="all">All Priorities</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <select id="filterCategory" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="study">Study</option>
+                        <option value="project">Project</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sort By -->
+            <div class="sort-section">
+                <h3 class="section-title">Sort By</h3>
+                <div class="filter-group">
+                    <select id="sortBy" class="filter-select">
+                        <option value="date-asc">Due Date (Newest)</option>
+                        <option value="date-desc">Due Date (Oldest)</option>
+                        <option value="priority">Priority</option>
+                        <option value="alphabetical">Alphabetical</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="bulk-actions">
+                <h3 class="section-title">Bulk Actions</h3>
+                <button class="bulk-action-btn success" id="markAllCompleted">
+                    <span class="btn-icon">✓</span>
+                    Mark All Complete
+                </button>
+                <button class="bulk-action-btn danger" id="deleteCompleted">
+                    <span class="btn-icon">🗑</span>
+                    Delete Completed
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total:</span>
+                        <span class="stat-value" id="totalCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Completed:</span>
+                        <span class="stat-value stat-success" id="completedCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Remaining:</span>
+                        <span class="stat-value stat-danger" id="remainingCount">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search tasks by title, description, or category..."
+                    >
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="tasks-container">
+                <div id="taskList" class="task-list">
+                    <!-- Empty State -->
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <h2 class="empty-title">No tasks found</h2>
+                        <p class="empty-text">Get started by creating your first task or adjust your filters.</p>
+                        <button class="btn-primary" id="addFirstTask">Add Your First Task</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Task</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <input type="hidden" id="taskId">
+
+                <div class="form-group">
+                    <label for="taskTitle">Task Title <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        class="form-input" 
+                        placeholder="Enter task title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea 
+                        id="taskDescription" 
+                        class="form-textarea" 
+                        rows="4"
+                        placeholder="Enter task description (optional)"
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date</label>
+                        <input type="date" id="taskDueDate" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority" class="form-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory" class="form-select">
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="study">Study</option>
+                        <option value="project">Project</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelModal">Cancel</button>
+                    <button type="submit" class="btn-primary" id="submitTask">
+                        <span id="submitText">Add Task</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

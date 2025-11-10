@@ -1,0 +1,18 @@
+# Data files (optional - uncomment to exclude from git)
+# tasks_data.json
+
+# Backup files
+backup_*.json
+
+# Node modules (if you add npm packages later)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo

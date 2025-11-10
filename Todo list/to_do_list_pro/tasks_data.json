@@ -1,0 +1,149 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Complete JavaScript Project",
+      "description": "Implement To-Do List with all features",
+      "dueDate": "2025-11-15",
+      "priority": "high",
+      "category": "project",
+      "status": "in-progress",
+      "createdAt": "2025-11-01T10:52:05.201Z",
+      "updatedAt": "2025-11-01T11:00:45.545Z",
+      "completedAt": null
+    },
+    {
+      "id": 2,
+      "title": "Read Book",
+      "description": "Read important chapters",
+      "dueDate": "2025-11-10",
+      "priority": "high",
+      "category": "study",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:52:05.212Z",
+      "updatedAt": "2025-11-01T11:00:45.556Z",
+      "completedAt": null
+    },
+    {
+      "id": 4,
+      "title": "Team Meeting",
+      "description": "Project coordination meeting",
+      "dueDate": "2025-11-02",
+      "priority": "high",
+      "category": "work",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:52:05.221Z",
+      "updatedAt": "2025-11-01T10:52:05.221Z",
+      "completedAt": null
+    },
+    {
+      "id": 5,
+      "title": "Grocery Shopping",
+      "description": "Shopping for next week",
+      "dueDate": "2025-11-03",
+      "priority": "medium",
+      "category": "personal",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:52:05.231Z",
+      "updatedAt": "2025-11-01T10:52:05.231Z",
+      "completedAt": null
+    },
+    {
+      "id": 6,
+      "title": "Complete JavaScript Project",
+      "description": "Implement To-Do List with all features",
+      "dueDate": "2025-11-15",
+      "priority": "high",
+      "category": "project",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:58:29.359Z",
+      "updatedAt": "2025-11-01T10:58:29.359Z",
+      "completedAt": null
+    },
+    {
+      "id": 7,
+      "title": "Read Book",
+      "description": "Read chapters 5 and 6",
+      "dueDate": "2025-11-10",
+      "priority": "medium",
+      "category": "study",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:58:29.372Z",
+      "updatedAt": "2025-11-01T10:58:29.372Z",
+      "completedAt": null
+    },
+    {
+      "id": 9,
+      "title": "Team Meeting",
+      "description": "Project coordination meeting",
+      "dueDate": "2025-11-02",
+      "priority": "high",
+      "category": "work",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:58:29.393Z",
+      "updatedAt": "2025-11-01T10:58:29.393Z",
+      "completedAt": null
+    },
+    {
+      "id": 10,
+      "title": "Grocery Shopping",
+      "description": "Shopping for next week",
+      "dueDate": "2025-11-03",
+      "priority": "medium",
+      "category": "personal",
+      "status": "todo",
+      "createdAt": "2025-11-01T10:58:29.506Z",
+      "updatedAt": "2025-11-01T10:58:29.506Z",
+      "completedAt": null
+    },
+    {
+      "id": 11,
+      "title": "Complete JavaScript Project",
+      "description": "Implement To-Do List with all features",
+      "dueDate": "2025-11-15",
+      "priority": "high",
+      "category": "project",
+      "status": "todo",
+      "createdAt": "2025-11-01T11:00:45.498Z",
+      "updatedAt": "2025-11-01T11:00:45.498Z",
+      "completedAt": null
+    },
+    {
+      "id": 12,
+      "title": "Read Book",
+      "description": "Read chapters 5 and 6",
+      "dueDate": "2025-11-10",
+      "priority": "medium",
+      "category": "study",
+      "status": "todo",
+      "createdAt": "2025-11-01T11:00:45.517Z",
+      "updatedAt": "2025-11-01T11:00:45.517Z",
+      "completedAt": null
+    },
+    {
+      "id": 14,
+      "title": "Team Meeting",
+      "description": "Project coordination meeting",
+      "dueDate": "2025-11-02",
+      "priority": "high",
+      "category": "work",
+      "status": "todo",
+      "createdAt": "2025-11-01T11:00:45.532Z",
+      "updatedAt": "2025-11-01T11:00:45.532Z",
+      "completedAt": null
+    },
+    {
+      "id": 15,
+      "title": "Grocery Shopping",
+      "description": "Shopping for next week",
+      "dueDate": "2025-11-03",
+      "priority": "medium",
+      "category": "personal",
+      "status": "todo",
+      "createdAt": "2025-11-01T11:00:45.536Z",
+      "updatedAt": "2025-11-01T11:00:45.536Z",
+      "completedAt": null
+    }
+  ],
+  "nextId": 16
+}

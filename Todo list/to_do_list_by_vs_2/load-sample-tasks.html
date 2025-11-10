@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load Sample Tasks - TaskFlow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 24px rgba(108, 117, 125, 0.4);
+        }
+
+        .success {
+            color: #22c55e;
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .task-list {
+            text-align: left;
+            margin-top: 32px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            border-left: 3px solid #667eea;
+        }
+
+        .task-item strong {
+            color: #667eea;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .stat-box {
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loadingState">
+            <h1>📝 Load Sample Tasks</h1>
+            <p>Click the button below to populate TaskFlow with 20 sample tasks for testing. This will help you explore all features of the application.</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">Total Tasks</div>
+                    <div class="stat-value">20</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Categories</div>
+                    <div class="stat-value">4</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <button class="btn" onclick="loadSampleTasks()">Load Sample Tasks</button>
+                <button class="btn btn-secondary" onclick="openTaskFlow()">Open TaskFlow</button>
+            </div>
+        </div>
+
+        <div id="successState" style="display: none;">
+            <div class="success">✅</div>
+            <h1>Tasks Loaded Successfully!</h1>
+            <p>20 sample tasks have been added to TaskFlow. The application will open automatically in 2 seconds.</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">High Priority</div>
+                    <div class="stat-value" id="highCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Medium Priority</div>
+                    <div class="stat-value" id="mediumCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Low Priority</div>
+                    <div class="stat-value" id="lowCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="completedCount">0</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <button class="btn" onclick="openTaskFlow()">Open TaskFlow Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sampleTasks = [
+            {
+                title: "Complete project proposal",
+                description: "Write and submit the Q4 project proposal to the management team",
+                dueDate: "2025-11-10",
+                priority: "high",
+                category: "work",
+                completed: false
+            },
+            {
+                title: "Buy groceries",
+                description: "Milk, bread, eggs, vegetables, and fruits",
+                dueDate: "2025-11-06",
+                priority: "medium",
+                category: "personal",
+                completed: false
+            },
+            {
+                title: "Study JavaScript closures",
+                description: "Review closure concepts and practice with examples from the textbook",
+                dueDate: "2025-11-08",
+                priority: "high",
+                category: "study",
+                completed: false
+            },
+            {
+                title: "Call dentist for appointment",
+                description: "Schedule routine checkup for next month",
+                dueDate: "2025-11-07",
+                priority: "medium",
+                category: "personal",
+                completed: true
+            },
+            {
+                title: "Update project documentation",
+                description: "Add API documentation and update README with new features",
+                dueDate: "2025-11-12",
+                priority: "high",
+                category: "project",
+                completed: false
+            },
+            {
+                title: "Prepare presentation slides",
+                description: "Create slides for Monday's team meeting on sprint retrospective",
+                dueDate: "2025-11-09",
+                priority: "high",
+                category: "work",
+                completed: false
+            },
+            {
+                title: "Read 30 pages of 'Atomic Habits'",
+                description: "Continue reading the book for personal development",
+                dueDate: "2025-11-06",
+                priority: "low",
+                category: "personal",
+                completed: true
+            },
+            {
+                title: "Fix bug in user authentication",
+                description: "Investigate and resolve the session timeout issue reported by users",
+                dueDate: "2025-11-05",
+                priority: "high",
+                category: "project",
+                completed: false
+            },
+            {
+                title: "Organize desk workspace",
+                description: "Clean up desk, organize cables, and file documents",
+                dueDate: "2025-11-15",
+                priority: "low",
+                category: "personal",
+                completed: false
+            },
+            {
+                title: "Review pull requests",
+                description: "Review 3 pending PRs from team members before EOD",
+                dueDate: "2025-11-05",
+                priority: "medium",
+                category: "work",
+                completed: true
+            },
+            {
+                title: "Complete React tutorial chapter 5",
+                description: "Learn about hooks and state management in React",
+                dueDate: "2025-11-11",
+                priority: "medium",
+                category: "study",
+                completed: false
+            },
+            {
+                title: "Plan weekend trip",
+                description: "Research destinations, book hotel, and create itinerary",
+                dueDate: "2025-11-08",
+                priority: "low",
+                category: "personal",
+                completed: false
+            },
+            {
+                title: "Attend team standup meeting",
+                description: "Daily standup at 9:30 AM - discuss progress and blockers",
+                dueDate: "2025-11-05",
+                priority: "medium",
+                category: "work",
+                completed: true
+            },
+            {
+                title: "Refactor database queries",
+                description: "Optimize slow queries in the user dashboard module",
+                dueDate: "2025-11-13",
+                priority: "medium",
+                category: "project",
+                completed: false
+            },
+            {
+                title: "Practice Python exercises",
+                description: "Complete 10 problems from LeetCode focusing on data structures",
+                dueDate: "2025-11-07",
+                priority: "high",
+                category: "study",
+                completed: false
+            },
+            {
+                title: "Send birthday card to mom",
+                description: "Don't forget mom's birthday next week!",
+                dueDate: "2025-11-14",
+                priority: "high",
+                category: "personal",
+                completed: false
+            },
+            {
+                title: "Deploy staging environment",
+                description: "Deploy latest changes to staging for QA testing",
+                dueDate: "2025-11-06",
+                priority: "high",
+                category: "project",
+                completed: false
+            },
+            {
+                title: "Water plants",
+                description: "Water all indoor plants and check soil moisture",
+                dueDate: "2025-11-05",
+                priority: "low",
+                category: "personal",
+                completed: true
+            },
+            {
+                title: "Write unit tests",
+                description: "Add unit tests for the new payment processing module",
+                dueDate: "2025-11-10",
+                priority: "high",
+                category: "work",
+                completed: false
+            },
+            {
+                title: "Learn CSS Grid layout",
+                description: "Watch tutorial series on CSS Grid and practice with examples",
+                dueDate: "2025-11-09",
+                priority: "medium",
+                category: "study",
+                completed: false
+            }
+        ];
+
+        function loadSampleTasks() {
+            let taskIdCounter = 1;
+            const tasksToAdd = sampleTasks.map((task, index) => ({
+                id: taskIdCounter++,
+                ...task,
+                createdAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString()
+            }));
+
+            localStorage.setItem('taskflow_tasks', JSON.stringify(tasksToAdd));
+            localStorage.setItem('taskflow_counter', taskIdCounter);
+
+            // Update stats
+            const highCount = tasksToAdd.filter(t => t.priority === 'high').length;
+            const mediumCount = tasksToAdd.filter(t => t.priority === 'medium').length;
+            const lowCount = tasksToAdd.filter(t => t.priority === 'low').length;
+            const completedCount = tasksToAdd.filter(t => t.completed).length;
+
+            document.getElementById('highCount').textContent = highCount;
+            document.getElementById('mediumCount').textContent = mediumCount;
+            document.getElementById('lowCount').textContent = lowCount;
+            document.getElementById('completedCount').textContent = completedCount;
+
+            // Show success state
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('successState').style.display = 'block';
+
+            // Auto-open TaskFlow after 2 seconds
+            setTimeout(() => {
+                openTaskFlow();
+            }, 2000);
+        }
+
+        function openTaskFlow() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
