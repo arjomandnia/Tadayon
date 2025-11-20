@@ -31,3 +31,7 @@ build/
 # Compiled files
 *.pyc
 __pycache__/
+
+# TypeScript
+*.tsbuildinfo
+*.d.ts.map
